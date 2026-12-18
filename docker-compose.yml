@@ -1,0 +1,24 @@
+# Build and start everything with one command:
+#     docker compose up --build
+# then open http://localhost:8080
+name: tashkent-navigator
+
+services:
+  # Python: the FastAPI app with the map (route finding, search). Built from ./Dockerfile.
+  backend:
+    build: .
+    healthcheck:
+      # Healthy once the map is loaded and the API answers.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/map')"]
+      start_period: 30s
+      start_interval: 1s
+      interval: 1m
+
+  # nginx: serves the web page and forwards /api/... to the backend. Built from ./frontend.
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+.DS_Store
+.docs/
+
+# Raw OpenStreetMap downloads (~20 MB). Recreate with: python -m tools.download_map
+data/raw/

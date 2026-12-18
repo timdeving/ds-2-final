@@ -1,0 +1,9 @@
+# Files Docker never needs to see when it builds the backend image.
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+.git/
+.env
+.DS_Store
+data/raw/
